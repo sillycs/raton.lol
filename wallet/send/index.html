@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open in Sillet Wallet</title>
+<meta name="description" content="Open a payment in your Sillet Wallet">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#09090B">
+<link rel="icon" type="image/png" href="/wallet/silleticon.png">
+<style>
+:root{--bg:#09090B;--surface:#111113;--border:#1C1C20;--border-strong:#2E2E34;--text:#F4F4F5;--text-2:#8C8C96;--accent:#F4F4F5;--accent-text:#09090B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:Inter,"Segoe UI",system-ui,sans-serif;font-size:15px;line-height:1.6;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:32px 28px;max-width:420px;width:100%;text-align:center}
+img{width:56px;height:56px;border-radius:14px;margin-bottom:16px}
+h1{font-size:22px;font-weight:700;margin-bottom:8px}
+p{color:var(--text-2);margin-bottom:20px}
+.btn{display:block;background:var(--accent);color:var(--accent-text);font-weight:600;border-radius:12px;padding:13px 18px;text-decoration:none;margin-bottom:10px}
+.ghost{background:transparent;color:var(--text);border:1px solid var(--border-strong)}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main class="card">
+  <img src="/wallet/silleticon.png" alt="Sillet">
+  <h1 id="title">Open in Sillet</h1>
+  <p id="text">Tap the button to open this payment in your Sillet Wallet. You review and confirm it there</p>
+  <a id="open" class="btn" href="sillet://send">Open in Sillet</a>
+  <a class="btn ghost" href="/wallet/download/">Get Sillet</a>
+</main>
+<script>
+(function () {
+  var p = new URLSearchParams(location.search);
+  var chain = p.get('chain') || '', symbol = p.get('symbol') || '', to = p.get('to') || '', amount = p.get('amount') || '';
+  var ok = /^[a-z0-9\-]{2,30}$/.test(chain) && /^[A-Za-z0-9]{1,12}$/.test(symbol) && /^[A-Za-z0-9:_\-.]{14,120}$/.test(to) && (amount === '' || /^[0-9]{1,15}(\.[0-9]{1,18})?$/.test(amount));
+  var open = document.getElementById('open');
+  if (!ok) {
+    document.getElementById('title').textContent = 'This link is not valid';
+    document.getElementById('text').textContent = 'Ask for the payment link again';
+    open.className = 'hide';
+    return;
+  }
+  var target = 'sillet://send?chain=' + encodeURIComponent(chain) + '&symbol=' + encodeURIComponent(symbol) + '&to=' + encodeURIComponent(to) + (amount ? '&amount=' + encodeURIComponent(amount) : '');
+  open.href = target;
+  setTimeout(function () { location.href = target; }, 300);
+})();
+</script>
+</body>
+</html>
