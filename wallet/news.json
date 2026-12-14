@@ -35,7 +35,7 @@
     {
   "id": 5,
   "author": "@Moizefala",
-  "title": "✦ Sillet 2.2.1 is here",
+  "title": "✦ Sillet 2.2.2 is here",
   "description": "Big update! You can now send from your Ledger or Trezor and approve every payment on the device screen, so your keys never leave it. Meet Silly, a little guide who gives you a tour of the app the first time you open it, and you can watch it again from Settings. There are Plugins from the community that add pages and shortcuts to your sidebar, swaps now show their 0.5% fee before you confirm, you can remove accounts, use your own picture or GIF as the background, and enjoy seasonal themes for Halloween, November and Christmas. Plus a cleaner look and many small fixes. The full list is on our GitHub release page, open it with the attached link",
   "date": "2026-12-14",
   "url": "https://github.com/sillycs/Sillet-Wallet/releases/latest"
